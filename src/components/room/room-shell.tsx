@@ -39,6 +39,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Separator } from '@/components/ui/separator';
+import { ThemeToggle } from '@/components/theme-toggle';
 import {
   YouTubePlayer,
   type YouTubePlayerHandle,
@@ -74,7 +75,7 @@ function getConnectionBadge(state: ConnectionState) {
       return (
         <Badge
           variant="outline"
-          className="border-emerald-500/40 bg-emerald-500/10 text-emerald-400 gap-1"
+          className="border-emerald-600/25 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 gap-1.5 font-normal"
         >
           <Wifi className="h-3 w-3" />
           Connected
@@ -84,7 +85,7 @@ function getConnectionBadge(state: ConnectionState) {
       return (
         <Badge
           variant="outline"
-          className="border-amber-500/40 bg-amber-500/10 text-amber-400 gap-1"
+          className="border-amber-600/25 bg-amber-500/10 text-amber-700 dark:text-amber-400 gap-1.5 font-normal"
         >
           <Radio className="h-3 w-3 animate-pulse" />
           Reconnecting
@@ -94,7 +95,7 @@ function getConnectionBadge(state: ConnectionState) {
       return (
         <Badge
           variant="outline"
-          className="border-destructive/40 bg-destructive/10 text-destructive gap-1"
+          className="border-destructive/30 bg-destructive/10 text-destructive gap-1.5 font-normal"
         >
           <WifiOff className="h-3 w-3" />
           Disconnected
@@ -106,11 +107,20 @@ function getConnectionBadge(state: ConnectionState) {
 function getSyncLabel(state: SyncState) {
   switch (state) {
     case 'synced':
-      return { label: 'Synced', className: 'text-emerald-400' };
+      return {
+        label: 'Synced',
+        className: 'text-emerald-700 dark:text-emerald-400',
+      };
     case 'playback_blocked':
-      return { label: 'Playback Blocked', className: 'text-amber-400' };
+      return {
+        label: 'Playback Blocked',
+        className: 'text-amber-700 dark:text-amber-400',
+      };
     default:
-      return { label: 'Syncing', className: 'text-sky-400' };
+      return {
+        label: 'Syncing',
+        className: 'text-muted-foreground',
+      };
   }
 }
 
@@ -581,7 +591,7 @@ export function RoomShell({
             >
               {copied ? (
                 <>
-                  <Check className="h-3.5 w-3.5 text-emerald-400" />
+                  <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
                   Tersalin
                 </>
               ) : (
@@ -591,15 +601,16 @@ export function RoomShell({
                 </>
               )}
             </Button>
+            <ThemeToggle />
           </div>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
-        <div className="grid gap-6 lg:grid-cols-12">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-8">
+        <div className="grid gap-8 lg:grid-cols-12">
           {/* Left / Main Column: Player + Search/Add + Queue */}
-          <div className="space-y-6 lg:col-span-8">
+          <div className="space-y-7 lg:col-span-8">
             {/* Search / Add YouTube Video */}
             <Card className="border-border/80">
               <CardHeader className="pb-3">

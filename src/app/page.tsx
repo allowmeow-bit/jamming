@@ -13,6 +13,7 @@ import {
 } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { ThemeToggle } from '@/components/theme-toggle';
 import {
   getOrCreateGuestUserId,
   getSavedDisplayName,
@@ -115,21 +116,28 @@ export default function LandingPage() {
   }
 
   return (
-    <main className="min-h-screen flex flex-col justify-between px-4 py-10 sm:px-6 lg:px-8">
-      <div className="mx-auto w-full max-w-4xl space-y-10">
+    <main className="min-h-screen flex flex-col justify-between px-5 py-8 sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-3xl space-y-12">
+        {/* Top bar */}
+        <div className="flex items-center justify-between">
+          <span className="text-sm font-semibold tracking-wide text-foreground">
+            JAMMING
+          </span>
+          <ThemeToggle />
+        </div>
+
         {/* Hero */}
-        <header className="text-center space-y-4">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-1.5 text-xs font-medium text-muted-foreground">
-            <Radio className="h-3.5 w-3.5 text-emerald-400" />
+        <header className="text-center space-y-4 pt-2">
+          <div className="inline-flex items-center gap-2 rounded-full border border-border/80 bg-card px-4 py-1.5 text-xs font-medium text-muted-foreground shadow-xs">
+            <Radio className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
             Real-Time Collaborative YouTube Listening Room
           </div>
-          <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            JAMMING
+          <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">
+            Dengarkan bersama, lebih tenang.
           </h1>
-          <p className="mx-auto max-w-xl text-base text-muted-foreground">
-            Dengarkan musik YouTube bareng teman secara real-time. Buat room,
-            bagikan link, susun queue bersama, dan kontrol playback secara
-            sinkron.
+          <p className="mx-auto max-w-lg text-base leading-relaxed text-muted-foreground">
+            Buat room, bagikan link ke teman, susun antrian musik YouTube
+            bersama, dan nikmati playback yang tersinkronisasi secara real-time.
           </p>
         </header>
 
